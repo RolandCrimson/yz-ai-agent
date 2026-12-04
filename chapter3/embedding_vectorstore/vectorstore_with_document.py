@@ -1,10 +1,13 @@
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
-from langchain.schema import Document
-from langchain.text_splitter import CharacterTextSplitter
+from langchain_core.documents import Document
+from langchain_text_splitters import CharacterTextSplitter
+from dotenv import load_dotenv
+
+load_dotenv() 
 
 # ① 임베딩 모델과 텍스트 분할기 준비
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
 text_splitter = CharacterTextSplitter(separator=".", chunk_size=50, chunk_overlap=20)
 
 # ② 샘플 문서들 준비

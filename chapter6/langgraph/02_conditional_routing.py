@@ -4,6 +4,9 @@ from pydantic import BaseModel, Field
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 import random
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 # ① 그래프 상태 정의 - 워크플로우 전체에서 공유되는 데이터 구조
@@ -14,7 +17,7 @@ class EmotionBotState(BaseModel):
 
 
 # ② LangChain LLM 초기화 - 감정 분석에 사용할 AI 모델 설정
-llm = ChatOpenAI(model="gpt-5-mini", max_tokens=10)
+llm = ChatOpenAI(model="gpt-4o-mini", max_tokens=10) #type:ignore
 
 
 # ③ LLM 기반 감정 분석 노드 - 첫 번째 처리 단계
@@ -30,7 +33,7 @@ def analyze_emotion(state: EmotionBotState) -> Dict[str, Any]:
     ]
 
     response = llm.invoke(messages)
-    emotion = response.content.strip().lower()
+    emotion = response.content.strip().lower()#type:ignore
 
     # 유효성 검사
     if emotion not in ["positive", "negative", "neutral"]:
@@ -131,7 +134,7 @@ def main():
 
     # 그래프 시각화
     mermaid_png = app.get_graph().draw_mermaid_png()
-    with open("./02_conditional_routing.png", "wb") as f:
+    with open("./chapter6/langgraph/02_conditional_routing.png", "wb") as f:
         f.write(mermaid_png)
 
 

@@ -2,6 +2,9 @@ from typing import Dict, Any, Literal
 from langgraph.graph import StateGraph, START, END
 from pydantic import BaseModel, Field
 import random
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 # ① 그래프 상태 정의 - LangGraph의 핵심 개념
@@ -122,7 +125,7 @@ def main():
     try:
         # 그래프 시각화
         mermaid_png = app.get_graph().draw_mermaid_png()
-        with open("./04.png", "wb") as f:
+        with open("./chapter6/langgraph/04_loop_workflow.png", "wb") as f:
             f.write(mermaid_png)
     except Exception as e:
         print(f"그래프 출력 실패: {e}")

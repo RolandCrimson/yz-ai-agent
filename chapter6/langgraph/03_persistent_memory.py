@@ -5,6 +5,9 @@ from pydantic import BaseModel, Field
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 import json
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 # ② 그래프 상태 정의
@@ -18,7 +21,7 @@ class MemoryBotState(BaseModel):
 
 
 # LangChain LLM 초기화
-llm = ChatOpenAI(model="gpt-5-mini")
+llm = ChatOpenAI(model="gpt-4o-mini")
 
 
 # ③ 메시지 처리 노드
@@ -47,7 +50,7 @@ def process_message(state: MemoryBotState) -> Dict[str, Any]:
     messages = [SystemMessage(content=system_prompt), HumanMessage(content=message)]
 
     response = llm.invoke(messages)
-    result = json.loads(response.content)
+    result = json.loads(response.content)#type:ignore
 
     # 새로운 정보 업데이트
     if result.get("new_name"):
@@ -104,8 +107,8 @@ def main():
         print(f"[{i}] 사용자: {message}")
 
         # ⑧ InMemorySaver 사용을 위한 config 설정
-        config = {"configurable": {"thread_id": thread_id}}
-        result = app.invoke({"user_message": message}, config)
+        config = {"configurable": {"thread_id": 1}}
+        result = app.invoke({"user_message": message}, config)#type:ignore
 
         print(f"[{i}] 챗봇: {result['response']}")
         print(
